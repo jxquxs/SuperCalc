@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">SuperCalc</string>
+    <string name="widget_description">Acceso rápido a SuperCalc</string>
+    <string name="widget_basic">Calc</string>
+    <string name="widget_scientific">Cient.</string>
+    <string name="widget_graph">Gráf.</string>
+    <string name="widget_convert">Unid.</string>
+</resources>

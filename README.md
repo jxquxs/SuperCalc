@@ -1,0 +1,73 @@
+# SuperCalc
+
+A calculator for Android that does a lot and keeps everything on your phone. No ads, no telemetry, no account.
+
+[![Get it on Orion Store](https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/orion-badge.png)](https://rookieenough.github.io/Orion-Data/app/?id=com.supercalc.app)
+
+## Download
+
+Get the latest APK from the [Releases page](https://github.com/jxquxs/SuperCalc/releases/latest). Open the file on your phone and allow installs from your browser or file manager when Android asks.
+
+SuperCalc needs Android 7.0 (API 24) or newer.
+
+## What it does
+
+- Basic and scientific calculators with a full history.
+- Graphing.
+- Advanced math: linear, quadratic and polynomial equations, 2x2 systems, inequalities, matrices (determinant, inverse, transpose, multiplication), vector operations, numerical derivatives, integrals, limits and sums, differential equations (RK4) and root finding.
+- Statistics: summary values, percentiles, linear and polynomial regression, normal, binomial and Poisson distributions, histograms.
+- Programmer mode.
+- Unit converters, with support for your own units.
+- Finance: compound and simple interest, loan payments, investment growth, inflation, margin, ROI, discounts and tax. Live currency, crypto and metals rates on the markets screen.
+- Chemistry tools and a periodic table.
+- Safe Space, an encrypted vault protected by a PIN or password, with a recovery code and optional biometric unlock.
+- Natural language search: type what you want to calculate and the app opens the right tool.
+- Export results as text files or PDF reports.
+- A home screen widget to jump straight to a tool.
+- An iOS-style Liquid Glass look: translucent layers with a soft glow. It is optional and off by default: you can turn it on or off and set its intensity (subtle, balanced or deep) in Settings.
+- English and Spanish.
+
+## Privacy
+
+- No ads and no ad SDKs.
+- No analytics, crash reporting or telemetry of any kind.
+- No account, no sign-in.
+- Your history and settings stay on the device and are excluded from Android backups.
+
+The one thing that uses the network is the Finance and Markets screen, which fetches exchange rates and prices from public APIs when you open its market tabs, refresh, or run a currency conversion. Everything else works offline. Details are in [PRIVACY.md](PRIVACY.md).
+
+## Build from source
+
+Requirements:
+
+- JDK 21
+- Android SDK with platform 37
+- Gradle 9.3.1, or Android Studio, which handles both
+
+```
+git clone https://github.com/jxquxs/SuperCalc.git
+cd SuperCalc
+gradle :app:assembleDebug
+```
+
+The debug APK is written to `app/build/outputs/apk/debug/`. Run the unit tests with:
+
+```
+gradle :app:testDebugUnitTest
+```
+
+## Project layout
+
+- `app/src/main/java/com/supercalc/app/core` - calculation engines, models, localization and export.
+- `app/src/main/java/com/supercalc/app/data` - Room database, preferences and the market data client.
+- `app/src/main/java/com/supercalc/app/security` - encryption for Safe Space.
+- `app/src/main/java/com/supercalc/app/ui` - Compose screens, components and theme.
+- `app/src/test` - unit tests for the engines and the view model.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=jxquxs/SuperCalc&type=Date)](https://star-history.com/#jxquxs/SuperCalc&Date)
