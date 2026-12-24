@@ -2,6 +2,20 @@
 
 A calculator for Android that does a lot and keeps everything on your phone. No ads, no telemetry, no account.
 
+### Screenshots
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1c36e35a-a96f-4f92-81f1-258b9dde5d12" width="30%" />
+  <img src="https://github.com/user-attachments/assets/6c52c93a-a787-461f-bfc0-11291f58a218" width="30%" />
+  <img src="https://github.com/user-attachments/assets/e289ed9b-461b-4626-be7b-c1099dbe696f" width="30%" />
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ac506a59-95cc-4bd9-924d-a542086d616e" width="30%" />
+  <img src="https://github.com/user-attachments/assets/afdf90d3-2261-4d1c-8b82-387f2e6ffa98" width="30%" />
+  <img src="https://github.com/user-attachments/assets/ce184c1e-3c15-41c3-a17e-bc383aa1e578" width="30%" />
+</p>
+
+
 [![Get it on Orion Store](https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/orion-badge.png)](https://rookieenough.github.io/Orion-Data/app/?id=com.supercalc.app)
 
 ## Download
