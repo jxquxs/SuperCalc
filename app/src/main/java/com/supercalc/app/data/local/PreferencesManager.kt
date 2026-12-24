@@ -47,7 +47,7 @@ class PreferencesManager(context: Context) {
             decimalPrecision = prefs.getInt("precision", 8).coerceIn(1, 12),
             useGroupingSeparators = prefs.getBoolean("grouping", true),
             hapticsEnabled = prefs.getBoolean("haptics", true),
-            soundEnabled = prefs.getBoolean("sound", false),
+            soundEnabled = prefs.getBoolean("sound", true),
             animationIntensity = enumOrDefault(prefs.getString("anim", null), AnimationIntensity.FULL),
             batterySaverMode = prefs.getBoolean("battery_saver", false),
             graphQuality = enumOrDefault(prefs.getString("graph_quality", null), GraphQuality.HIGH),

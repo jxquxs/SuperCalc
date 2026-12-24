@@ -61,7 +61,7 @@ data class AppPreferences(
     val decimalPrecision: Int = 8,
     val useGroupingSeparators: Boolean = true,
     val hapticsEnabled: Boolean = true,
-    val soundEnabled: Boolean = false,
+    val soundEnabled: Boolean = true,
     val animationIntensity: AnimationIntensity = AnimationIntensity.FULL,
     val batterySaverMode: Boolean = false,
     val graphQuality: GraphQuality = GraphQuality.HIGH,

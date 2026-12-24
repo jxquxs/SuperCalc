@@ -91,6 +91,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.supercalc.app.core.feedback.LocalUiFeedback
+import com.supercalc.app.core.feedback.UiFeedback
 import com.supercalc.app.core.localization.LocalStrings
 import com.supercalc.app.core.localization.stringsFor
 import com.supercalc.app.core.model.ToolDestination
@@ -203,7 +205,8 @@ fun SuperCalcApp(
         batterySaverMode = prefs.batterySaverMode,
         highContrast = prefs.highContrast,
     ) {
-        CompositionLocalProvider(LocalStrings provides strings) {
+        val uiFeedback = remember(viewModel) { UiFeedback(tap = viewModel::uiTap) }
+        CompositionLocalProvider(LocalStrings provides strings, LocalUiFeedback provides uiFeedback) {
             val colors = LocalUltraColors.current
             val glass = LocalGlassSpec.current
             val motion = LocalMotionConfig.current
@@ -972,6 +975,7 @@ private fun DockIconButton(
 ) {
     val colors = LocalUltraColors.current
     val motion = LocalMotionConfig.current
+    val feedback = LocalUiFeedback.current
     val bg by animateColorAsState(
         targetValue = when {
             accentAlways -> colors.operatorKey
@@ -997,7 +1001,10 @@ private fun DockIconButton(
             .size(48.dp)
             .clip(CircleShape)
             .background(bg)
-            .clickable(onClick = onClick)
+            .clickable(onClick = {
+                feedback.tap()
+                onClick()
+            })
             .let { if (testTag != null) it.testTag(testTag) else it },
     ) {
         Icon(

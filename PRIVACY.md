@@ -4,13 +4,15 @@ SuperCalc does not collect data about you. There is no analytics, crash reportin
 
 ## Network use
 
-The app declares the internet permission for one feature: the markets tabs of the Finance and Markets screen. Requests are made when you open those tabs with no data loaded, press refresh, or run a currency conversion, and go to:
+The app declares the internet permission for two features: the markets tabs of the Finance and Markets screen, and the profile picture in Credits. Requests are made when you open those tabs with no data loaded, press refresh, or run a currency conversion, and go to:
 
 - api.frankfurter.dev for currency exchange rates
 - api.coingecko.com for crypto prices, with api.exchange.coinbase.com as a fallback
 - api.metals.dev for metals and commodities, only if you enter your own API key in Settings
 
 These are plain HTTPS requests for public rate data. They contain the currency or asset being asked for and nothing that identifies you, but like any web request they expose your IP address to the service that answers. If you do not want that, do not use the markets screen. Everything else in the app works without a connection.
+
+The Credits card in Settings loads the developer's GitHub profile picture from github.com when you open Settings. The last image is kept in the app cache so it still shows offline. This is skipped when Allow Background Refresh is turned off. Like any web request it exposes your IP address to GitHub.
 
 A metals API key, if you add one, is stored on the device encrypted with a key held in the Android Keystore.
 

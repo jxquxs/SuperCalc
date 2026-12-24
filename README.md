@@ -25,6 +25,7 @@ SuperCalc needs Android 7.0 (API 24) or newer.
 - Export results as text files or PDF reports.
 - A home screen widget to jump straight to a tool.
 - An iOS-style Liquid Glass look: translucent layers with a soft glow. It is optional and off by default: you can turn it on or off and set its intensity (subtle, balanced or deep) in Settings.
+- Click sounds and haptic feedback on keys and controls, with switches for both in Settings.
 - English and Spanish.
 
 ## Privacy
@@ -34,7 +35,7 @@ SuperCalc needs Android 7.0 (API 24) or newer.
 - No account, no sign-in.
 - Your history and settings stay on the device and are excluded from Android backups.
 
-The one thing that uses the network is the Finance and Markets screen, which fetches exchange rates and prices from public APIs when you open its market tabs, refresh, or run a currency conversion. Everything else works offline. Details are in [PRIVACY.md](PRIVACY.md).
+Two things use the network: the Finance and Markets screen, which fetches exchange rates and prices from public APIs, and the Credits card in Settings, which loads the developer's GitHub profile picture. Turn off Allow Background Refresh in Settings to stop automatic requests. Everything else works offline. Details are in [PRIVACY.md](PRIVACY.md).
 
 ## Build from source
 

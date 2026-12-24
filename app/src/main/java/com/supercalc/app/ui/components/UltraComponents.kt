@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.supercalc.app.core.feedback.LocalUiFeedback
 import com.supercalc.app.core.model.AnimationIntensity
 import com.supercalc.app.core.model.ButtonShapeStyle
 import com.supercalc.app.ui.theme.LocalGlassSpec
@@ -411,6 +412,7 @@ fun PillSegmentRow(
     val colors = LocalUltraColors.current
     val glass = LocalGlassSpec.current
     val motion = LocalMotionConfig.current
+    val feedback = LocalUiFeedback.current
     val count = items.size.coerceAtLeast(1)
     val safeIndex = selectedIndex.coerceIn(0, count - 1)
     val trackShape = RoundedCornerShape(16.dp)
@@ -491,7 +493,10 @@ fun PillSegmentRow(
                         .combinedClickable(
                             interactionSource = interaction,
                             indication = null,
-                            onClick = { onSelect(idx) },
+                            onClick = {
+                                feedback.tap()
+                                onSelect(idx)
+                            },
                         )
                         .padding(horizontal = 4.dp),
                 ) {
@@ -520,6 +525,7 @@ fun PrimaryActionButton(
     val colors = LocalUltraColors.current
     val glass = LocalGlassSpec.current
     val motion = LocalMotionConfig.current
+    val feedback = LocalUiFeedback.current
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -530,7 +536,10 @@ fun PrimaryActionButton(
 
     val shape = RoundedCornerShape(16.dp)
     Button(
-        onClick = onClick,
+        onClick = {
+            feedback.tap()
+            onClick()
+        },
         enabled = enabled,
         interactionSource = interactionSource,
         modifier = modifier

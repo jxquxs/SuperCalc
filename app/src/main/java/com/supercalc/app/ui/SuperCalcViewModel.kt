@@ -355,6 +355,11 @@ class SuperCalcViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun userFuncs(): Map<String, String> = customFunctions.value.associate { it.name.lowercase() to it.expression }
 
+    fun uiTap() {
+        val p = prefs.value
+        feedback.uiTap(p.hapticsEnabled, p.soundEnabled)
+    }
+
     fun onCalcKey(token: String) {
         val p = prefs.value
         feedback.keyTap(p.hapticsEnabled, p.soundEnabled)
@@ -646,6 +651,7 @@ class SuperCalcViewModel(app: Application) : AndroidViewModel(app) {
 
     fun refreshMarkets(force: Boolean = false) {
         if (_isRefreshingMarket.value) return
+        if (!force && !prefs.value.backgroundDataAllowed) return
         viewModelScope.launch {
             _isRefreshingMarket.value = true
             val res = marketRepo.refreshAll(force)

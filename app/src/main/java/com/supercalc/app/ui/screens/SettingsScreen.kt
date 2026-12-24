@@ -75,6 +75,7 @@ import com.supercalc.app.core.model.ButtonShapeStyle
 import com.supercalc.app.core.model.GlassIntensity
 import com.supercalc.app.core.model.GraphQuality
 import com.supercalc.app.core.model.ThemeMode
+import com.supercalc.app.core.model.ToolDestination
 import com.supercalc.app.core.model.VaultTriggerType
 import com.supercalc.app.ui.components.PillSegmentRow
 import com.supercalc.app.ui.components.PrimaryActionButton
@@ -475,7 +476,7 @@ fun SettingsScreen(
         // Data Management
         UltraGroupedSection(title = strings.dataSection) {
             UltraSettingsRow(
-                title = "${strings.clearAll} (History)",
+                title = "${strings.clearAll}: ${strings.toolName(ToolDestination.HISTORY)}",
                 icon = Icons.Outlined.DeleteOutline,
                 iconBg = colors.negative,
                 onClick = onClearHistory,
@@ -487,6 +488,11 @@ fun SettingsScreen(
                 iconBg = BadgeSlate,
                 onClick = onClearMarketCache,
             )
+        }
+
+        // Credits
+        UltraGroupedSection(title = strings.creditsSection) {
+            CreditsCard(allowNetwork = prefs.backgroundDataAllowed)
         }
         Spacer(Modifier.height(28.dp))
     }

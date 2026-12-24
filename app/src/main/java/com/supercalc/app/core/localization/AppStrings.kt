@@ -239,6 +239,10 @@ data class AppStrings(
     val languageSection: String,
     val privacySection: String,
     val dataSection: String,
+    val creditsSection: String,
+    val madeByLabel: String,
+    val madeBySubtitle: String,
+    val githubLabel: String,
     val toolNames: Map<ToolDestination, String>,
     val toolSubtitles: Map<ToolDestination, String>,
 ) {
@@ -526,6 +530,10 @@ val EnglishStrings = AppStrings(
     languageSection = "Language",
     privacySection = "Privacy & Safe Space",
     dataSection = "Data & Export",
+    creditsSection = "Credits",
+    madeByLabel = "Made by Jxquxs",
+    madeBySubtitle = "Developer of SuperCalc",
+    githubLabel = "GitHub",
     toolNames = mapOf(
         ToolDestination.CALCULATOR to "Calculator",
         ToolDestination.SCIENTIFIC to "Scientific",
@@ -772,6 +780,10 @@ val SpanishStrings = AppStrings(
     languageSection = "Idioma",
     privacySection = "Privacidad y Espacio Seguro",
     dataSection = "Datos y exportación",
+    creditsSection = "Créditos",
+    madeByLabel = "Hecho por Jxquxs",
+    madeBySubtitle = "Desarrollador de SuperCalc",
+    githubLabel = "GitHub",
     toolNames = mapOf(
         ToolDestination.CALCULATOR to "Calculadora",
         ToolDestination.SCIENTIFIC to "Científica",

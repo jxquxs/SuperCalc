@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.supercalc.app.core.feedback.LocalUiFeedback
 import com.supercalc.app.ui.theme.LocalGlassSpec
 import com.supercalc.app.ui.theme.LocalMotionConfig
 import com.supercalc.app.ui.theme.LocalUltraColors
@@ -74,6 +75,7 @@ fun UltraSwitch(
 ) {
     val colors = LocalUltraColors.current
     val motion = LocalMotionConfig.current
+    val feedback = LocalUiFeedback.current
 
     val trackColor by animateColorAsState(
         targetValue = when {
@@ -100,7 +102,10 @@ fun UltraSwitch(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
-                onClick = { onCheckedChange(!checked) },
+                onClick = {
+                    feedback.tap()
+                    onCheckedChange(!checked)
+                },
             ),
     ) {
         Box(
@@ -220,6 +225,7 @@ fun UltraChip(
     val colors = LocalUltraColors.current
     val glass = LocalGlassSpec.current
     val motion = LocalMotionConfig.current
+    val feedback = LocalUiFeedback.current
 
     val bg by animateColorAsState(
         targetValue = when {
@@ -256,7 +262,10 @@ fun UltraChip(
                     )
                 } else Modifier
             )
-            .clickable(onClick = onClick)
+            .clickable(onClick = {
+                feedback.tap()
+                onClick()
+            })
             .padding(horizontal = 16.dp, vertical = 9.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -471,12 +480,16 @@ fun UltraSettingsRow(
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val colors = LocalUltraColors.current
+    val feedback = LocalUiFeedback.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 58.dp)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .then(if (onClick != null) Modifier.clickable(onClick = {
+                feedback.tap()
+                onClick()
+            }) else Modifier)
             .padding(horizontal = 18.dp, vertical = 12.dp),
     ) {
         if (icon != null) {
