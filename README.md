@@ -16,7 +16,7 @@ A calculator for Android that does a lot and keeps everything on your phone. No 
 </p>
 
 
-[![Get it on Orion Store](https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/orion-badge.png)](https://rookieenough.github.io/Orion-Data/app/?id=com.supercalc)
+[![Get it on Orion Store](https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/orion-badge.png)](https://rookieenough.github.io/Orion-Data/app/?id=supercalc)
 
 ## Download
 
