@@ -17,22 +17,13 @@ object SearchNormalizer {
         "libras? esterlinas?" to "gbp",
     )
 
-    private val keywords = ("convert convierte dollars dolares mexican mexicanos bitcoin ethereum factorial " +
-        "squared cuadrado cuadrada percent meters metros seconds segundos minutes minutos kilometers pounds grams gramos grados").split(' ')
+    // Explicit list only: fuzzy matching also rewrote real words such as "square" and "liters".
+    private val typos = mapOf(
+        "bitcoim" to "bitcoin", "bitcon" to "bitcoin", "etherium" to "ethereum",
+        "dollers" to "dollars", "dolars" to "dollars", "convrt" to "convert", "convet" to "convert",
+    )
 
-    /** True when one insert, delete or substitution turns a into b. */
-    private fun oneEdit(a: String, b: String): Boolean {
-        if (a == b || kotlin.math.abs(a.length - b.length) > 1) return false
-        val i = a.commonPrefixWith(b).length
-        val j = a.substring(i).commonSuffixWith(b.substring(i)).length
-        return maxOf(a.length, b.length) - i - j <= 1
-    }
-
-    private fun fixTypos(s: String) = Regex("[A-Za-z]{5,}").replace(s) { m ->
-        val w = m.value.lowercase()
-        if (w in keywords || "${w}s" in keywords) m.value
-        else keywords.firstOrNull { oneEdit(w, it) } ?: m.value
-    }
+    private fun fixTypos(s: String) = Regex("[A-Za-z]+").replace(s) { typos[it.value.lowercase()] ?: it.value }
 
     fun normalize(query: String): String {
         var s = query.trim().trim('?', '¿', '.', '!', '¡')

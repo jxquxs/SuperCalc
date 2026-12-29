@@ -43,6 +43,7 @@ private fun splitFraction(src: String): Pair<String, String>? {
     return strip(top) to strip(bottom)
 }
 
+private val power = Regex("""\^(\([^()]*\)|[-−]?(?:\d+(?:\.\d+)?|[a-zA-Zπ])|)""")
 private val matrix = Regex("""\[\s*(\[[^\[\]]*\](?:\s*,\s*\[[^\[\]]*\])*)\s*\]""")
 
 private fun overline(s: String) = s.map { "$it\u0305" }.joinToString("")
