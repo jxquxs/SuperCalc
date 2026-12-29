@@ -1,5 +1,6 @@
 package com.supercalc.app.ui
 
+import kotlinx.coroutines.flow.first
 import android.app.Application
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -13,6 +14,7 @@ import com.supercalc.app.core.engine.ExpressionEngine
 import com.supercalc.app.core.engine.FinanceCalcType
 import com.supercalc.app.core.engine.GraphFunction
 import com.supercalc.app.core.engine.GraphMode
+import com.supercalc.app.core.engine.MarketSearch
 import com.supercalc.app.core.engine.NaturalLanguageSearch
 import com.supercalc.app.core.engine.PeriodicTableData
 import com.supercalc.app.core.engine.UnitConverterEngine
@@ -233,10 +235,27 @@ class SuperCalcViewModel(app: Application) : AndroidViewModel(app) {
         return true
     }
 
+    private var marketSearchJob: kotlinx.coroutines.Job? = null
+
     fun updateSearch(query: String) {
         _searchQuery.value = query
         val s = stringsFor(prefs.value.language)
         _searchResults.value = NaturalLanguageSearch.search(query, s, prefs.value.angleMode)
+        marketSearchJob?.cancel()
+        if (MarketSearch.symbolFor(query) == null) return
+        val base = _searchResults.value
+        val isEs = prefs.value.language == com.supercalc.app.core.model.AppLanguage.ES
+        marketSearchJob = viewModelScope.launch {
+            suspend fun show() {
+                val quotes = db.marketCacheDao().observeAll().first()
+                MarketSearch.result(query, quotes, isEs)?.let { _searchResults.value = listOf(it) + base }
+            }
+            show()
+            if (prefs.value.backgroundDataAllowed) {
+                marketRepo.refreshAll(false)
+                show()
+            }
+        }
     }
 
     fun openSearchResult(item: SearchResultItem) {

@@ -1,5 +1,7 @@
 package com.supercalc.app.ui.screens
 
+import androidx.compose.foundation.verticalScroll
+import com.supercalc.app.ui.components.MathText
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -130,7 +132,7 @@ fun ScientificScreen(
         ) { tab ->
             when (tab) {
                 0 -> {
-                    Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.Bottom) {
+                    Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Bottom) {
                         // Glass Display Well
                         GlassCard(padding = 14.dp, modifier = Modifier.padding(bottom = 8.dp)) {
                             Row(
@@ -160,7 +162,7 @@ fun ScientificScreen(
                                     }
                                 }
                                 if (state.livePreview.isNotEmpty() && !state.justEvaluated) {
-                                    Text(
+                                    MathText(
                                         "= ${state.livePreview}",
                                         color = colors.textSecondary,
                                         fontFamily = MonoFontFamily,
@@ -184,7 +186,7 @@ fun ScientificScreen(
                                     .fillMaxWidth()
                                     .horizontalScroll(rememberScrollState(), reverseScrolling = true),
                             ) { text ->
-                                Text(
+                                MathText(
                                     text = text,
                                     fontFamily = DisplayFontFamily,
                                     fontWeight = FontWeight.Light,

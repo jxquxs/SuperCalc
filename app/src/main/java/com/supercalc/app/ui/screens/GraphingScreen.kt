@@ -477,7 +477,7 @@ fun GraphingScreen(
                     ) {
                         Box(modifier = Modifier.size(12.dp).clip(CircleShape).background(fn.color))
                         Spacer(Modifier.width(12.dp))
-                        Text(
+                        com.supercalc.app.ui.components.MathText(
                             text = when (mode) {
                                 GraphMode.PARAMETRIC -> "(${fn.expression}, ${fn.expressionY})"
                                 GraphMode.POLAR -> "r(t) = ${fn.expression}"

@@ -1,5 +1,7 @@
 package com.supercalc.app.ui.screens
 
+import androidx.compose.foundation.verticalScroll
+import com.supercalc.app.ui.components.MathText
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -127,17 +129,19 @@ fun BasicCalculatorScreen(
         label = "extras_chev",
     )
 
-    Box(
+    androidx.compose.foundation.layout.BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 20.dp),
         contentAlignment = Alignment.BottomCenter,
     ) {
+        val screenSpace = maxHeight
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .widthIn(max = 500.dp)
-                .padding(bottom = 14.dp),
+                .padding(bottom = 14.dp)
+                .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.Bottom,
         ) {
             // Spacious Ultra-Clean iOS Display Area
@@ -152,7 +156,7 @@ fun BasicCalculatorScreen(
                     enter = fadeIn(tween(180)) + slideInVertically { it / 2 },
                     exit = fadeOut(tween(120)),
                 ) {
-                    Text(
+                    MathText(
                         text = state.expression,
                         fontFamily = MonoFontFamily,
                         fontSize = 19.sp,
@@ -182,7 +186,7 @@ fun BasicCalculatorScreen(
                         .fillMaxWidth()
                         .horizontalScroll(rememberScrollState(), reverseScrolling = true),
                 ) { text ->
-                    Text(
+                    MathText(
                         text = text,
                         fontFamily = DisplayFontFamily,
                         fontWeight = FontWeight.Light,
@@ -395,7 +399,8 @@ fun BasicCalculatorScreen(
             Spacer(Modifier.height(6.dp))
 
             // Iconic 5x4 Premium iOS Sculpted Keypad
-            val gap = 14.dp
+            val gap = 10.dp
+            val keySize = ((screenSpace.value - 270f - 40f) / 5f).coerceIn(58f, 82f)
             val rows = listOf(
                 listOf("AC", "+/−", "%", "÷"),
                 listOf("7", "8", "9", "×"),
@@ -404,7 +409,12 @@ fun BasicCalculatorScreen(
                 listOf("0", ".", "=", ""),
             )
 
-            Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+            Column(
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .widthIn(max = (keySize * 4).dp + gap * 3),
+                verticalArrangement = Arrangement.spacedBy(gap),
+            ) {
                 rows.forEachIndexed { rIdx, row ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),

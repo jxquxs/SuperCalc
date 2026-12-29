@@ -1,5 +1,6 @@
 package com.supercalc.app.core.export
 
+import com.supercalc.app.ui.components.plainMath
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -22,6 +23,7 @@ object ExportManager {
     }
 
     fun sharePdfReport(context: Context, fileName: String, title: String, lines: List<String>) {
+        @Suppress("NAME_SHADOWING") val lines = lines.map(::plainMath)
         val doc = PdfDocument()
         val pageWidth = 595
         val pageHeight = 842
@@ -70,6 +72,7 @@ object ExportManager {
     }
 
     fun renderLinesToBitmap(title: String, lines: List<String>): Bitmap {
+        @Suppress("NAME_SHADOWING") val lines = lines.map(::plainMath)
         val bmp = Bitmap.createBitmap(1080, 1080, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         c.drawColor(Color.parseColor("#0D0D0F"))

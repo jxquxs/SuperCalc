@@ -1,5 +1,6 @@
 package com.supercalc.app.ui.screens
 
+import com.supercalc.app.ui.components.MathText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -181,8 +182,8 @@ fun HistoryScreen(
                                     if (e.label.isNotBlank()) {
                                         Text(e.label, style = MaterialTheme.typography.labelSmall, color = colors.operatorKey)
                                     }
-                                    Text(e.expression, fontFamily = MonoFontFamily, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
-                                    Text("= ${e.result}", style = MaterialTheme.typography.titleLarge, fontFamily = MonoFontFamily, color = colors.textPrimary)
+                                    MathText(e.expression, fontFamily = MonoFontFamily, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
+                                    MathText("= ${e.result}", style = MaterialTheme.typography.titleLarge, fontFamily = MonoFontFamily, color = colors.textPrimary)
                                 }
                                 IconButton(onClick = { onToggleFavorite(e) }) {
                                     Icon(

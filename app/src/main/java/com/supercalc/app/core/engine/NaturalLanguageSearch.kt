@@ -143,7 +143,7 @@ object NaturalLanguageSearch {
     }
 
     fun search(query: String, strings: AppStrings, angleMode: AngleMode): List<SearchResultItem> {
-        val q = query.trim()
+        val q = SearchNormalizer.normalize(query)
         if (q.isEmpty()) return emptyList()
         val ql = q.lowercase()
         val results = mutableListOf<SearchResultItem>()
@@ -321,8 +321,8 @@ object NaturalLanguageSearch {
 
         // 5. Direct math expression evaluation (avoid firing on pure conversion queries)
         val looksLikeConversion = convRegex.containsMatchIn(q)
-        if (!looksLikeConversion && q.any { it.isDigit() } &&
-            (q.any { it in "+-*/^()×÷−√²³!" } || ql.contains("sin") || ql.contains("cos") || ql.contains("tan") || ql.contains("sqrt") || ql.contains("log") || ql.contains("ln"))
+        if (!looksLikeConversion && (q == "π" || q.any { it.isDigit() }) &&
+            (q == "π" || q.any { it in "+-*/^()×÷−√²³!" } || ql.contains("sin") || ql.contains("cos") || ql.contains("tan") || ql.contains("sqrt") || ql.contains("log") || ql.contains("ln"))
         ) {
             val cleanedExpr = q
                 .replace(Regex("""^(?:calculate|calc|eval|evaluate|compute|what\s+is|calcula(?:r)?|cuanto\s+es|cuánto\s+es)\s+""", RegexOption.IGNORE_CASE), "")
