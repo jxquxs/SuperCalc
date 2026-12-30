@@ -1,5 +1,25 @@
 # SuperCalc
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white" />
+  <img src="https://img.shields.io/github/license/jxquxs/SuperCalc?style=flat-square" />
+  <img src="https://img.shields.io/badge/Open--Source-Yes-blue?style=flat-square&logo=github" />
+  <img src="https://img.shields.io/badge/Format-APK-green?style=flat-square&logo=android" />
+</p>
 
+<p align="center">
+  <img src="https://img.shields.io/github/last-commit/jxquxs/SuperCalc?style=flat-square&logo=git" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Ads-None-success?style=flat-square" />
+  <img src="https://img.shields.io/badge/Telemetry-None-success?style=flat-square" />
+  <img src="https://img.shields.io/badge/Account-Not%20Required-success?style=flat-square" />
+  <img src="https://img.shields.io/badge/Privacy-First-2EA44F?style=flat-square&logo=shield" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Languages-English%20%7C%20Spanish-purple?style=flat-square" />
+</p>
 A calculator for Android that does a lot and keeps everything on your phone. No ads, no telemetry, no account.
 
 ### Screenshots
